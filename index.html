@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mi lu</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;500;600;700;800;900;1000&family=Roboto:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+nav { user-select: none; }
+nav ul, nav ul li { outline: 0; }
+nav ul li a { text-decoration: none; }
+img { width: 100%; }
+h1 { font-size: clamp(1.2rem, 3vw, 1.5rem); }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: radial-gradient(ellipse at 50% 30%, #2e2740 0%, #171420 55%, #0e0c14 100%);
+  position: relative;
+}
+
+.bg-collage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-photo {
+  position: absolute;
+  border-radius: 16px;
+  overflow: hidden;
+  filter: blur(0.5px) saturate(1) brightness(1);
+  opacity: 0.62;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s cubic-bezier(.2,.7,.3,1);
+  will-change: transform;
+  transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) rotate(var(--rot, 0deg));
+}
+
+.bg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bg-collage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(20, 17, 24, 0.15) 0%, rgba(14, 12, 18, 0.55) 78%),
+    linear-gradient(180deg, rgba(14, 12, 18, 0.25), rgba(14, 12, 18, 0.4));
+  z-index: 2;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 11% 89%;
+  width: 95%;
+  height: calc(100vh - 40px);
+  margin: 20px auto;
+  background: rgba(28, 24, 38, 0);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 15px;
+  box-shadow: 0 0.5px 0 1px rgba(255, 255, 255, 0.23) inset,
+    0 1px 0 0 rgba(255, 255, 255, 0.6) inset, 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.main-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px 0 0 15px;
+  border-right: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 12px 0 20px;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+/* ================= MARIPOSAS EN EL SIDEBAR ================= */
+.butterfly-sidebar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.butterfly-carrier {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.butterfly-svg {
+  width: 34px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.wing {
+  transform-origin: 0px 0px;
+  animation: wingFlap 0.55s ease-in-out infinite;
+}
+.wing-left { animation-delay: 0s; }
+.wing-right { animation-delay: 0s; }
+
+@keyframes wingFlap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.35); }
+}
+
+.butterfly-string {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.butterfly-note {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #f3e6c8, #d9c396);
+  color: #6a4a20;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  transform: rotate(-6deg);
+  transition: transform 0.25s ease;
+}
+.butterfly-carrier:hover .butterfly-note {
+  transform: rotate(4deg) scale(1.12);
+}
+
+/* Cada mariposa deriva por una zona distinta del sidebar, en bucle */
+.bc-1 { left: 50%; top: 8%;  animation: drift1 8s ease-in-out infinite; }
+.bc-2 { left: 50%; top: 34%; animation: drift2 9.5s ease-in-out infinite; }
+.bc-3 { left: 50%; top: 60%; animation: drift3 10.5s ease-in-out infinite; }
+.bc-4 { left: 50%; top: 84%; animation: drift4 9s ease-in-out infinite; }
+
+@keyframes drift1 {
+  0%   { transform: translate(-50%, 0) rotate(0deg); }
+  20%  { transform: translate(-14%, 55px) rotate(10deg); }
+  45%  { transform: translate(-82%, 90px) rotate(-8deg); }
+  70%  { transform: translate(-25%, 45px) rotate(7deg); }
+  90%  { transform: translate(-60%, 70px) rotate(-5deg); }
+  100% { transform: translate(-50%, 0) rotate(0deg); }
+}
+@keyframes drift2 {
+  0%   { transform: translate(-50%, 0) rotate(0deg); }
+  25%  { transform: translate(-85%, -60px) rotate(-9deg); }
+  50%  { transform: translate(-18%, 65px) rotate(8deg); }
+  75%  { transform: translate(-70%, -35px) rotate(-6deg); }
+  90%  { transform: translate(-30%, 20px) rotate(4deg); }
+  100% { transform: translate(-50%, 0) rotate(0deg); }
+}
+@keyframes drift3 {
+  0%   { transform: translate(-50%, 0) rotate(0deg); }
+  18%  { transform: translate(-12%, -65px) rotate(9deg); }
+  48%  { transform: translate(-84%, 55px) rotate(-10deg); }
+  72%  { transform: translate(-30%, -40px) rotate(6deg); }
+  90%  { transform: translate(-65%, 25px) rotate(-4deg); }
+  100% { transform: translate(-50%, 0) rotate(0deg); }
+}
+@keyframes drift4 {
+  0%   { transform: translate(-50%, 0) rotate(0deg); }
+  22%  { transform: translate(-88%, -50px) rotate(-8deg); }
+  50%  { transform: translate(-15%, -85px) rotate(9deg); }
+  78%  { transform: translate(-68%, -25px) rotate(-5deg); }
+  92%  { transform: translate(-35%, -55px) rotate(4deg); }
+  100% { transform: translate(-50%, 0) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-carrier, .wing { animation: none !important; }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 75% 25%;
+  height: 100%;
+}
+
+.left-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 20px;
+  color: #e5e5e5;
+  overflow: hidden;
+}
+
+.slider-container {
+  flex: 1.3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.swiper {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 8px 0 16px;
+  margin-bottom: 0;
+}
+
+.swiper-slide {
+  position: relative;
+  width: 600px;
+  height: 100%;
+}
+
+.swiper-slide img {
+  border-radius: 20px;
+  height: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border: 2px solid rgba(159, 160, 168, 0.5);
+}
+
+.swiper-pagination {
+  --swiper-pagination-bottom: -4px;
+}
+
+.swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background-color: #ffffffe7;
+  transition: all 0.3s ease-in-out;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #fff;
+  width: 18px;
+  border-radius: 8px;
+}
+
+.slide-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  row-gap: 12px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 91%;
+  background: linear-gradient(240deg, transparent, transparent, rgba(35, 22, 10, 0.82));
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.slide-overlay h2 {
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  font-weight: 700;
+}
+
+.slide-overlay button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+  width: max-content;
+  padding: 12px 18px;
+  background: rgba(243, 230, 200, 0.14);
+  color: #f3e6c8;
+  border: 1px solid rgba(243, 230, 200, 0.4);
+  border-radius: 999px;
+  outline: 0;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  transition: all 0.4s linear;
+  cursor: pointer;
+}
+
+.slide-overlay button:is(:hover, :focus-visible) {
+  background: rgba(243, 230, 200, 0.9);
+  color: #3a2810;
+}
+
+.slide-overlay button.is-playing {
+  background: rgba(243, 230, 200, 0.9);
+  color: #3a2810;
+}
+
+.albums {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.albums h1 {
+  margin: 0 0 12px;
+}
+
+.albums-vinyl-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+  perspective: 800px;
+  padding: 4px 0 16px;
+}
+
+.record-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.record-slot {
+  position: relative;
+  width: clamp(92px, 11vw, 150px);
+  height: clamp(100px, 12vw, 164px);
+  transform: rotate3d(0, 1, 0, 30deg);
+  transform-origin: center left;
+  transition: all 400ms cubic-bezier(0, 0, .58, 1);
+}
+
+.record-wrapper {
+  transition: all 400ms cubic-bezier(0, 0, .58, 1);
+  transform: translateX(15px);
+}
+
+.record-case {
+  position: absolute;
+  width: calc(100% - 5px);
+  height: calc(100% - 15%);
+  top: 8%;
+  left: 0;
+  box-shadow: 16px 0 12px -16px rgba(0, 0, 0, 0.85), 0 4px 3px -3px rgba(0, 0, 0, 0.5);
+  transition: all 400ms cubic-bezier(0, 0, .58, 1);
+  animation: caseback 400ms;
+  z-index: 999;
+  border-radius: 2px;
+}
+
+.record-case .image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center center;
+  border-radius: 2px;
+      margin-top: 10%;
+}
+
+.record-case .image::before {
+  position: absolute;
+  content: "";
+  box-shadow: 0 4px 10px 8px rgba(0, 0, 0, 0.35);
+  top: 70%;
+  left: 2px;
+  bottom: 16%;
+  width: 15%;
+  transform: rotate(-28deg);
+  transform-origin: center bottom;
+  z-index: -1;
+  transition: all 400ms;
+}
+
+.record {
+  position: relative;
+  margin: 10% auto;
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  background:
+    linear-gradient(30deg, transparent 40%, rgba(42, 41, 40, .85) 40%) no-repeat 100% 0,
+    linear-gradient(60deg, rgba(42, 41, 40, .85) 60%, transparent 60%) no-repeat 0 100%,
+    repeating-radial-gradient(#2a2928, #2a2928 1px, #ada9a0 2px, #2a2928 3px);
+  background-size: 50% 100%, 100% 50%, 100% 100%;
+  transition: all 400ms cubic-bezier(0, 0, .58, 1);
+  z-index: 1;
+}
+
+.record::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%) rotate(-105deg);
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+  background-size: contain;
+  background-position: center center;
+  content: "";
+}
+
+.record-slot:hover .record {
+  transform: rotate(105deg);
+  transition-delay: 200ms;
+}
+
+.record-slot:hover {
+  transform: rotate3d(0, 1, 0, 30deg) translateZ(36px);
+}
+
+.record-slot:hover .record-wrapper {
+  transform: translateX(58px);
+  transition-delay: 200ms;
+}
+
+.record-slot:hover .record-case {
+  animation: case 400ms forwards;
+}
+
+.record-slot:hover .record-case .image::before {
+  transform: translateX(15px);
+}
+
+@keyframes case {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(7px); }
+  100% { transform: translateX(-15px); }
+}
+
+@keyframes caseback {
+  0% { transform: translateX(-15px); }
+  70% { transform: translateX(7px); }
+  100% { transform: translateX(0); }
+}
+
+.record-item:nth-child(1) .image,
+.record-item:nth-child(1) .record::after {
+  background-image: url('img/11.jpeg');
+}
+.record-item:nth-child(2) .image,
+.record-item:nth-child(2) .record::after {
+  background-image: url('img/22.jpeg');
+}
+.record-item:nth-child(3) .image,
+.record-item:nth-child(3) .record::after {
+  background-image: url('img/33.jpeg');
+}
+.record-item:nth-child(4) .image,
+.record-item:nth-child(4) .record::after {
+  background-image: url('img/44.jpeg');
+}
+
+.album-meta {
+  margin-top: 14px;
+  text-align: center;
+}
+.album-meta h2 {
+  font-size: clamp(0.85rem, 2.8vw, 1.05rem);
+  font-weight: 500;
+  color: #e5e5e5;
+  line-height: 1.25;
+}
+.album-meta p {
+  font-size: clamp(0.72rem, 2.4vw, 0.9rem);
+  opacity: 0.55;
+  color: #e5e5e5;
+}
+
+.right-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+  border-radius: 0 15px 15px 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 20px;
+  color: #e5e5e5;
+  overflow: hidden;
+  position: relative;
+}
+
+.music-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #fff;
+  background: rgba(188, 184, 198, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 2px -2px 6px rgba(214, 214, 214, 0.2), inset -3px 3px 3px rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 24px 20px;
+  margin-top: 0;
+}
+
+.album-cover {
+  position: relative;
+  width: min(120px, 14vh);
+  aspect-ratio: 1/1;
+}
+
+.album-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(222, 215, 255, 0.9);
+  object-fit: cover;
+  box-shadow: 0 10px 60px rgba(200, 187, 255, 0.5);
+  transition: transform 0.5s ease-out;
+  pointer-events: none;
+  user-select: none;
+}
+
+.point {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  background-color: rgba(17, 6, 58, 0.7);
+  border: 2px solid rgba(222, 215, 255, 0.9);
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.music-player h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 12px 0 2px;
+}
+
+.music-player p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  margin-bottom: 18px;
+  opacity: 0.8;
+}
+
+#progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: rgba(200, 187, 255, 0.6);
+  border-radius: 4px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+#progress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgb(77, 58, 162);
+  width: 20px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  border: 4px solid rgb(234, 229, 255);
+  box-shadow: 0 6px 10px rgba(200, 187, 255, 0.4);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  aspect-ratio: 1/1;
+  margin: 14px;
+  background: rgba(200, 187, 255, 0.6);
+  border-radius: 50%;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 8px rgba(200, 187, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s linear;
+}
+
+.controls button:is(:hover, :focus-visible) {
+  transform: scale(0.96);
+}
+
+.controls button:nth-child(2) {
+  transform: scale(1.3);
+}
+
+.controls button:nth-child(2):is(:hover, :focus-visible) {
+  transform: scale(1.25);
+}
+
+/* Reproductor de YouTube oculto: solo audio, la interfaz visual es el vinilo */
+#yt-player-wrap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+#yt-player-wrap iframe {
+  width: 300px;
+  height: 200px;
+}
+
+/* ================= TU RESPUESTA (SÍ / NO) ================= */
+.response-block {
+  width: 100%;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 18px 16px;
+}
+.response-block .r-title {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+}
+.response-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+.resp-btn {
+  padding: 10px 26px;
+  border-radius: 999px;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.3s ease;
+}
+.resp-yes {
+  background: #4a3620;
+  color: #f3e6c8;
+  box-shadow: 0 6px 18px rgba(74, 54, 32, 0.4);
+}
+.resp-yes:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow: 0 10px 26px rgba(74, 54, 32, 0.5);
+}
+.resp-no {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e5e5;
+  border: 2px solid #ff3b3b;
+  position: absolute;
+  z-index: 25;
+  transition: top 0.35s cubic-bezier(.2,.8,.3,1), left 0.35s cubic-bezier(.2,.8,.3,1), transform 0.15s ease;
+}
+.resp-no:hover { transform: scale(1.05); }
+
+/* ================= MODAL "NUESTRO PLAN" (estética vintage, papel envejecido) ================= */
+.date-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 5, 3, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.date-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.date-modal {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 40px 34px 32px;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(255,255,255,0.5), transparent 55%),
+    radial-gradient(ellipse at 82% 88%, rgba(120,90,40,0.12), transparent 55%),
+    linear-gradient(160deg, #f6ecd6 0%, #ecdcb6 55%, #e6d3a6 100%);
+  color: #4a3620;
+  font-family: "Cormorant Garamond", serif;
+  box-shadow:
+    0 30px 70px -20px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(120, 90, 40, 0.25),
+    inset 0 0 40px rgba(120, 90, 40, 0.12);
+  transform: scale(0.92) rotate(0.6deg) translateY(14px);
+  transition: transform 0.45s cubic-bezier(.2,.85,.3,1);
+}
+.date-modal-overlay.open .date-modal {
+  transform: scale(1) rotate(0.6deg) translateY(0);
+}
+.date-modal-close {
+  position: absolute;
+  top: 14px; right: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 90, 40, 0.35);
+  background: rgba(255, 255, 255, 0.4);
+  color: #6a4a20;
+  font-family: "IM Fell English", serif;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.date-modal-close:hover { background: rgba(255, 255, 255, 0.75); }
+
+.date-modal-seal {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+}
+
+.date-modal-title {
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 400;
+  color: #4a3620;
+  margin: 2px 0 4px;
+}
+.date-modal-sub {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #8a6a3a;
+  margin-bottom: 20px;
+}
+
+.plan-fixed-info {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding: 12px 10px;
+  margin-bottom: 22px;
+  border-top: 1px solid rgba(120, 90, 40, 0.25);
+  border-bottom: 1px solid rgba(120, 90, 40, 0.25);
+  font-size: 14px;
+}
+.plan-fixed-info span {
+  display: block;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a6a3a;
+  margin-bottom: 2px;
+}
+.plan-fixed-info strong {
+  font-weight: 600;
+  color: #4a3620;
+}
+
+.wizard-step { display: block; }
+.wizard-step[hidden] { display: none; }
+
+.wizard-label {
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #4a3620;
+  margin-bottom: 16px;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.time-chip {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(120, 90, 40, 0.3);
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  font-family: "Cormorant Garamond", serif;
+  color: #4a3620;
+  transition: all 0.2s ease;
+}
+.time-chip:hover { background: rgba(255, 255, 255, 0.6); }
+.time-chip.selected {
+  background: #4a3620;
+  color: #f3e6c8;
+  border-color: #4a3620;
+}
+.time-chip .t-time { display: block; font-weight: 700; font-size: 15px; }
+.time-chip .t-meta { display: block; font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.emoji-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 90, 40, 0.3);
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 11.5px;
+  color: #4a3620;
+  transition: all 0.2s ease;
+}
+.emoji-chip .e-icon { font-size: 26px; }
+.emoji-chip:hover { background: rgba(255, 255, 255, 0.6); }
+.emoji-chip.selected {
+  background: #4a3620;
+  color: #f3e6c8;
+  border-color: #4a3620;
+}
+
+.wizard-next {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  background: #4a3620;
+  color: #f3e6c8;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(74, 54, 32, 0.35);
+  transition: transform 0.15s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+.wizard-next:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.15); }
+.wizard-next:disabled { opacity: 0.4; cursor: default; }
+
+.date-sent-msg {
+  text-align: center;
+  padding: 20px 6px 4px;
+  font-size: 16px;
+  line-height: 1.9;
+  font-family: "Cormorant Garamond", serif;
+  color: #4a3620;
+}
+
+/* ================= MODAL "CARTA ANTIGUA" ================= */
+.letter-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 5, 3, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.letter-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-card {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 46px 42px 38px;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255,255,255,0.5), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(120,90,40,0.12), transparent 55%),
+    linear-gradient(160deg, #f6ecd6 0%, #ecdcb6 55%, #e6d3a6 100%);
+  color: #4a3620;
+  font-family: "Cormorant Garamond", serif;
+  box-shadow:
+    0 30px 70px -20px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(120, 90, 40, 0.25),
+    inset 0 0 40px rgba(120, 90, 40, 0.12);
+  transform: scale(0.9) rotate(-1.2deg) translateY(16px);
+  transition: transform 0.5s cubic-bezier(.2,.85,.3,1);
+  clip-path: polygon(
+    1% 3%, 6% 0%, 14% 1.4%, 22% 0.2%, 31% 1.6%, 40% 0%, 49% 1.2%, 58% 0.3%,
+    67% 1.5%, 76% 0.1%, 85% 1.3%, 94% 0.4%, 99% 2.5%,
+    100% 8%, 98.8% 20%, 100% 32%, 99% 44%, 100% 56%, 98.7% 68%, 100% 80%, 99.2% 92%, 100% 98%,
+    93% 100%, 84% 98.6%, 75% 100%, 66% 98.7%, 57% 100%, 48% 98.8%, 39% 100%, 30% 98.6%, 21% 100%, 12% 98.7%, 4% 100%,
+    0% 94%, 1.2% 82%, 0% 70%, 1% 58%, 0% 46%, 1.3% 34%, 0% 22%, 0.8% 10%
+  );
+}
+.letter-modal-overlay.open .letter-card {
+  transform: scale(1) rotate(-1.2deg) translateY(0);
+}
+
+.letter-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 90, 40, 0.35);
+  background: rgba(255, 255, 255, 0.4);
+  color: #6a4a20;
+  font-family: "IM Fell English", serif;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.letter-close:hover { background: rgba(255, 255, 255, 0.75); }
+
+.letter-seal {
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+}
+
+.letter-heading {
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8a6a3a;
+  margin-bottom: 26px;
+}
+
+.letter-text {
+  font-size: clamp(16px, 2.6vw, 19px);
+  line-height: 2;
+  font-weight: 400;
+  text-align: center;
+  color: #4a3620;
+}
+.letter-text em { font-style: italic; color: #7a5320; }
+
+.letter-signoff {
+  margin-top: 28px;
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #8a6a3a;
+}
+
+@media (max-width: 1500px) {
+  main { grid-template-columns: 6% 94%; }
+  .content { grid-template-columns: 70% 30%; }
+}
+@media (max-width: 1310px) {
+  main { grid-template-columns: 8% 92%; }
+}
+@media (max-width: 1250px) {
+  .swiper-slide { width: 500px; }
+  .controls button { margin: 10px; }
+}
+@media (max-width: 1100px) {
+  .content { grid-template-columns: 60% 40%; }
+  .swiper-slide { width: 410px; }
+}
+@media (max-width: 910px) {
+  main { grid-template-columns: 10% 90%; }
+  .swiper-slide { width: 350px; }
+}
+@media (max-width: 825px) {
+  .content { grid-template-columns: 52% 48%; }
+  .swiper-slide { width: 300px; }
+  .slide-overlay { row-gap: 8px; padding: 12px 24px; }
+  .slide-overlay button { padding: 8px 12px; }
+}
+@media (max-width: 750px) {
+  html, body { overflow: auto; }
+  body { height: auto; min-height: 100vh; }
+  main { height: auto; grid-template-columns: 15% 85%; }
+  .content {
+    grid-template-columns: 100%;
+    grid-template-areas: "leftContent" "rightContent";
+  }
+  .left-content { grid-area: leftContent; height: auto; }
+  .slider-container { flex: none; }
+  .swiper { flex: none; height: 220px; }
+  .swiper-slide img { max-height: 220px; }
+  .albums { flex: none; }
+  .right-content {
+    grid-area: rightContent;
+    border-left: unset;
+    height: auto;
+  }
+}
+</style>
+</head>
+<body>
+<div class="bg-collage" id="bgCollage"></div>
+
+<main>
+  <nav class="main-menu">
+    <div class="butterfly-sidebar" id="butterflySidebar">
+      <div class="butterfly-carrier bc-1" data-msg="0">
+        <svg class="butterfly-svg" viewBox="-60 -55 120 75" xmlns="http://www.w3.org/2000/svg">
+          <g class="wing wing-left">
+            <path d="M0,0 C-8,-28,-38,-34,-50,-17 C-46,-4,-26,5,0,0" fill="#e8b0c8"/>
+            <path d="M0,0 C-7,12,-30,20,-35,10 C-33,2,-16,-3,0,0" fill="#c07898" opacity=".85"/>
+          </g>
+          <g class="wing wing-right">
+            <path d="M0,0 C8,-28,38,-34,50,-17 C46,-4,26,5,0,0" fill="#e8b0c8"/>
+            <path d="M0,0 C7,12,30,20,35,10 C33,2,16,-3,0,0" fill="#c07898" opacity=".85"/>
+          </g>
+          <ellipse cx="0" cy="-4" rx="2.4" ry="12" fill="#7a3858"/>
+          <circle cx="0" cy="-16" r="3" fill="#7a3858"/>
+        </svg>
+        <div class="butterfly-string"></div>
+        <div class="butterfly-note">✉</div>
+      </div>
+
+      <div class="butterfly-carrier bc-2" data-msg="1">
+        <svg class="butterfly-svg" viewBox="-60 -55 120 75" xmlns="http://www.w3.org/2000/svg">
+          <g class="wing wing-left">
+            <path d="M0,0 C-8,-28,-38,-34,-50,-17 C-46,-4,-26,5,0,0" fill="#f0d080"/>
+            <path d="M0,0 C-7,12,-30,20,-35,10 C-33,2,-16,-3,0,0" fill="#c09030" opacity=".85"/>
+          </g>
+          <g class="wing wing-right">
+            <path d="M0,0 C8,-28,38,-34,50,-17 C46,-4,26,5,0,0" fill="#f0d080"/>
+            <path d="M0,0 C7,12,30,20,35,10 C33,2,16,-3,0,0" fill="#c09030" opacity=".85"/>
+          </g>
+          <ellipse cx="0" cy="-4" rx="2.4" ry="12" fill="#785020"/>
+          <circle cx="0" cy="-16" r="3" fill="#785020"/>
+        </svg>
+        <div class="butterfly-string"></div>
+        <div class="butterfly-note">✉</div>
+      </div>
+
+      <div class="butterfly-carrier bc-3" data-msg="2">
+        <svg class="butterfly-svg" viewBox="-60 -55 120 75" xmlns="http://www.w3.org/2000/svg">
+          <g class="wing wing-left">
+            <path d="M0,0 C-8,-28,-38,-34,-50,-17 C-46,-4,-26,5,0,0" fill="#90c8e0"/>
+            <path d="M0,0 C-7,12,-30,20,-35,10 C-33,2,-16,-3,0,0" fill="#4898b8" opacity=".85"/>
+          </g>
+          <g class="wing wing-right">
+            <path d="M0,0 C8,-28,38,-34,50,-17 C46,-4,26,5,0,0" fill="#90c8e0"/>
+            <path d="M0,0 C7,12,30,20,35,10 C33,2,16,-3,0,0" fill="#4898b8" opacity=".85"/>
+          </g>
+          <ellipse cx="0" cy="-4" rx="2.4" ry="12" fill="#185878"/>
+          <circle cx="0" cy="-16" r="3" fill="#185878"/>
+        </svg>
+        <div class="butterfly-string"></div>
+        <div class="butterfly-note">✉</div>
+      </div>
+
+      <div class="butterfly-carrier bc-4" data-msg="3">
+        <svg class="butterfly-svg" viewBox="-60 -55 120 75" xmlns="http://www.w3.org/2000/svg">
+          <g class="wing wing-left">
+            <path d="M0,0 C-8,-28,-38,-34,-50,-17 C-46,-4,-26,5,0,0" fill="#b8d8a0"/>
+            <path d="M0,0 C-7,12,-30,20,-35,10 C-33,2,-16,-3,0,0" fill="#7aaa60" opacity=".85"/>
+          </g>
+          <g class="wing wing-right">
+            <path d="M0,0 C8,-28,38,-34,50,-17 C46,-4,26,5,0,0" fill="#b8d8a0"/>
+            <path d="M0,0 C7,12,30,20,35,10 C33,2,16,-3,0,0" fill="#7aaa60" opacity=".85"/>
+          </g>
+          <ellipse cx="0" cy="-4" rx="2.4" ry="12" fill="#3a6828"/>
+          <circle cx="0" cy="-16" r="3" fill="#3a6828"/>
+        </svg>
+        <div class="butterfly-string"></div>
+        <div class="butterfly-note">✉</div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="content">
+    <div class="left-content">
+      <div class="slider-container">
+        <h1>Playlist para dedicarte</h1>
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="img/b1.png" />
+              <div class="slide-overlay"><h2>Simplemente por que</h2><button class="listen-now-btn" data-song-index="0">Escuchar ahora <i class="fa-solid fa-circle-play"></i></button></div>
+            </div>
+            <div class="swiper-slide">
+              <img src="img/b2.png" />
+              <div class="slide-overlay"><h2>quiero ser</h2><button class="listen-now-btn" data-song-index="1">Escuchar ahora <i class="fa-solid fa-circle-play"></i></button></div>
+            </div>
+            <div class="swiper-slide">
+              <img src="img/b3.png" />
+              <div class="slide-overlay"><h2>alguien especial</h2><button class="listen-now-btn" data-song-index="2">Escuchar ahora <i class="fa-solid fa-circle-play"></i></button></div>
+            </div>
+            <div class="swiper-slide">
+              <img src="img/b5.png" />
+              <div class="slide-overlay"><h2>para ti.</h2><button class="listen-now-btn" data-song-index="3">Escuchar ahora <i class="fa-solid fa-circle-play"></i></button></div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+      <div class="albums">
+        <h1>Los mejores álbumes son tus fotos</h1>
+        <div class="albums-vinyl-row">
+          <div class="record-item">
+            <div class="record-slot">
+              <div class="record-wrapper"><div class="record"></div></div>
+              <div class="record-case"><div class="image"></div></div>
+            </div>
+            <div class="album-meta"><h2>¿Te gustaría</h2></div>
+          </div>
+          <div class="record-item">
+            <div class="record-slot">
+              <div class="record-wrapper"><div class="record"></div></div>
+              <div class="record-case"><div class="image"></div></div>
+            </div>
+            <div class="album-meta"><h2>salir</h2></div>
+          </div>
+          <div class="record-item">
+            <div class="record-slot">
+              <div class="record-wrapper"><div class="record"></div></div>
+              <div class="record-case"><div class="image"></div></div>
+            </div>
+            <div class="album-meta"><h2>conmigo a ver</h2></div>
+          </div>
+          <div class="record-item">
+            <div class="record-slot">
+              <div class="record-wrapper"><div class="record"></div></div>
+              <div class="record-case"><div class="image"></div></div>
+            </div>
+            <div class="album-meta"><h2>Spiderman? 🕷️</h2></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-content">
+      <div class="music-player">
+        <div class="album-cover">
+          <img src="" id="rotatingImage" alt="" />
+          <span class="point"></span>
+        </div>
+        <h2></h2>
+        <p></p>
+
+        <div id="yt-player-wrap"><div id="yt-player"></div></div>
+
+        <input type="range" value="0" id="progress" />
+        <div class="controls">
+          <button class="backward" aria-label="Anterior"><i class="fa-solid fa-backward"></i></button>
+          <button class="play-pause-btn" aria-label="Reproducir"><i class="fa-solid fa-play" id="controlIcon"></i></button>
+          <button class="forward" aria-label="Siguiente"><i class="fa-solid fa-forward"></i></button>
+        </div>
+      </div>
+
+      <div class="response-block">
+        <p class="r-title">Tu respuesta</p>
+        <div class="response-buttons">
+          <button id="yesBtn" class="resp-btn resp-yes" type="button">Sí</button>
+        </div>
+      </div>
+
+      <button id="noBtn" class="resp-btn resp-no" type="button">No</button>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL: NUESTRO PLAN -->
+<div class="date-modal-overlay" id="dateModalOverlay">
+  <div class="date-modal">
+    <button class="date-modal-close" id="closeDateModal" aria-label="Cerrar" type="button">&times;</button>
+    <div class="date-modal-seal">🎬</div>
+    <h2 class="date-modal-title">Nuestro plan</h2>
+    <p class="date-modal-sub">Cine Colombia · Centro Chía</p>
+
+    <div class="plan-fixed-info">
+      <div><span>Lugar</span><strong>Cine Colombia, Centro Chía</strong></div>
+      <div><span>Fecha</span><strong>Domingo 2</strong></div>
+    </div>
+
+    <!-- PASO 1: FUNCIÓN -->
+    <div class="wizard-step" id="stepHora">
+      <p class="wizard-label">Elegí la función</p>
+      <div class="time-grid" id="timeGrid"></div>
+      <button type="button" class="wizard-next" id="nextFromHora" disabled>Siguiente</button>
+    </div>
+
+    <!-- PASO 2: COMIDA -->
+    <div class="wizard-step" id="stepComida" hidden>
+      <p class="wizard-label">¿Qué se te antoja comer? (podés elegir varias)</p>
+      <div class="emoji-grid" id="foodGrid"></div>
+      <button type="button" class="wizard-next" id="nextFromComida" disabled>Siguiente</button>
+    </div>
+
+    <!-- PASO 3: POSTRE -->
+    <div class="wizard-step" id="stepPostre" hidden>
+      <p class="wizard-label">¿Y de postre?</p>
+      <div class="emoji-grid" id="dessertGrid"></div>
+      <button type="button" class="wizard-next" id="sendPlanBtn" disabled>Enviar</button>
+    </div>
+
+    <div id="dateSentMsg" class="date-sent-msg" style="display:none;">
+      💌 ¡Listo! ya me llego tu respuesta.<br />Nos vemos el domingo ✨
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CARTA ANTIGUA -->
+<div class="letter-modal-overlay" id="letterModalOverlay">
+  <div class="letter-card">
+    <button class="letter-close" id="closeLetterModal" type="button" aria-label="Cerrar">&times;</button>
+    <div class="letter-seal">🕊️</div>
+    <p class="letter-heading" id="letterHeading">Para ti</p>
+    <p class="letter-text" id="letterText"></p>
+    <p class="letter-signoff" id="letterSignoff"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ================= COLLAGE DE FONDO CON PARALLAX ================= */
+const bgPhotos = [
+  { src: "img/5.jpeg",  top: "4%",  left: "2%",  size: 200, rot: -8,  depth: 18 },
+  { src: "img/2.jpeg",  top: "10%", left: "20%", size: 170, rot: 12,  depth: 22 },
+  { src: "img/3.jpeg",  top: "2%",  left: "40%", size: 190, rot: -6,  depth: 16 },
+  { src: "img/4.jpeg",  top: "8%",  left: "60%", size: 210, rot: 9,   depth: 26 },
+  { src: "img/5.jpeg",  top: "4%",  left: "80%", size: 180, rot: -12, depth: 20 },
+  { src: "img/6.jpeg",  top: "12%", left: "96%", size: 200, rot: 7,   depth: 30 },
+
+  { src: "img/6.jpeg",  top: "34%", left: "6%",  size: 210, rot: 6,   depth: 24 },
+  { src: "img/2.jpeg",  top: "30%", left: "26%", size: 180, rot: -10, depth: 18 },
+  { src: "img/1.jpeg",  top: "38%", left: "46%", size: 230, rot: 4,   depth: 32 },
+  { src: "img/4.jpeg", top: "32%", left: "68%", size: 190, rot: -8,  depth: 20 },
+  { src: "img/5.jpeg", top: "36%", left: "88%", size: 200, rot: 11,  depth: 28 },
+
+  { src: "img/6.jpeg", top: "60%", left: "0%",  size: 180, rot: -14, depth: 16 },
+  { src: "img/3.jpeg", top: "64%", left: "16%", size: 210, rot: 8,   depth: 34 },
+  { src: "img/2.jpeg", top: "58%", left: "36%", size: 190, rot: -5,  depth: 22 },
+  { src: "img/3.jpeg", top: "66%", left: "56%", size: 220, rot: 13,  depth: 30 },
+  { src: "img/4.jpeg", top: "60%", left: "78%", size: 190, rot: -9,  depth: 18 },
+  { src: "img/5.jpg", top: "68%", left: "98%", size: 200, rot: 6,   depth: 26 },
+
+  { src: "img/6.jpeg", top: "90%", left: "10%", size: 190, rot: 10,  depth: 20 },
+  { src: "img/5.jpeg", top: "94%", left: "32%", size: 210, rot: -7,  depth: 32 },
+  { src: "img/2.jpeg", top: "88%", left: "54%", size: 180, rot: 5,   depth: 16 },
+  { src: "img/3.jpeg", top: "96%", left: "74%", size: 200, rot: -11, depth: 28 },
+  { src: "img/4.jpeg", top: "90%", left: "94%", size: 190, rot: 9,   depth: 22 },
+];
+
+const bgCollage = document.getElementById("bgCollage");
+
+bgPhotos.forEach((p) => {
+  const el = document.createElement("div");
+  el.className = "bg-photo";
+  el.style.top = p.top;
+  el.style.left = p.left;
+  el.style.width = p.size + "px";
+  el.style.height = p.size + "px";
+  el.style.setProperty("--rot", p.rot + "deg");
+  el.dataset.depth = p.depth;
+
+  const img = document.createElement("img");
+  img.src = p.src;
+  img.alt = "";
+  img.loading = "lazy";
+  el.appendChild(img);
+
+  bgCollage.appendChild(el);
+});
+
+const bgPhotoEls = [...bgCollage.querySelectorAll(".bg-photo")];
+
+window.addEventListener("mousemove", (e) => {
+  const dxRatio = (e.clientX / window.innerWidth) - 0.5;
+  const dyRatio = (e.clientY / window.innerHeight) - 0.5;
+
+  bgPhotoEls.forEach((el) => {
+    const depth = parseFloat(el.dataset.depth);
+    const dx = dxRatio * depth;
+    const dy = dyRatio * depth;
+    el.style.setProperty("--dx", dx + "px");
+    el.style.setProperty("--dy", dy + "px");
+  });
+});
+
+/* ================= SWIPER ================= */
+var swiper = new Swiper(".swiper", {
+  effect: "coverflow",
+  grabCursor: true,
+  centeredSlides: true,
+  loop: true,
+  speed: 600,
+  slidesPerView: "auto",
+  coverflowEffect: { rotate: 10, stretch: 120, depth: 200, modifier: 1, slideShadows: false },
+  pagination: { el: ".swiper-pagination" },
+});
+
+/* ================= EMAILJS (mismas keys que ya usás y funcionan) ================= */
+const EMAILJS_CONFIG = {
+  publicKey:  "PeU9Kvm5JfFDk5Dgx",
+  serviceId:  "service_yy83r3y",
+  templateId: "template_qvz0049",
+  toEmail:    "camilo3698700@gmail.com"
+};
+try { emailjs.init(EMAILJS_CONFIG.publicKey); } catch (e) {}
+
+/* ================= BOTÓN "NO" QUE HUYE POR TODO EL PANEL DERECHO ================= */
+const rightContentEl = document.querySelector(".right-content");
+const noBtn = document.getElementById("noBtn");
+const yesBtnEl = document.getElementById("yesBtn");
+let noHasMoved = false;
+
+function dodgeNo() {
+  noHasMoved = true;
+  yesBtnEl.style.marginLeft = ""; // "Sí" vuelve a su centro normal, ya no hay "No" al lado
+  const rc = rightContentEl.getBoundingClientRect();
+  const btnW = noBtn.offsetWidth || 90;
+  const btnH = noBtn.offsetHeight || 40;
+  const padding = 18;
+  const maxLeft = Math.max(rc.width - btnW - padding, padding);
+  const maxTop = Math.max(rc.height - btnH - padding, padding);
+  const left = padding + Math.random() * (maxLeft - padding);
+  const top = padding + Math.random() * (maxTop - padding);
+  noBtn.style.left = left + "px";
+  noBtn.style.top = top + "px";
+}
+
+function placeNoNextToYes() {
+  if (noHasMoved) return; // ya empezó a huir: no lo reacomodamos más
+  const gap = 14;
+  const noW = noBtn.offsetWidth || 90;
+
+  yesBtnEl.style.marginLeft = "-" + Math.round((noW + gap) / 2) + "px";
+
+  const rc = rightContentEl.getBoundingClientRect();
+  const yb = yesBtnEl.getBoundingClientRect();
+  noBtn.style.left = (yb.right - rc.left + gap) + "px";
+  noBtn.style.top = (yb.top - rc.top) + "px";
+}
+
+placeNoNextToYes();
+window.addEventListener("load", placeNoNextToYes);
+window.addEventListener("resize", placeNoNextToYes);
+if (window.ResizeObserver) {
+  new ResizeObserver(() => placeNoNextToYes()).observe(rightContentEl);
+}
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(placeNoNextToYes);
+}
+
+noBtn.addEventListener("mouseenter", () => {
+  dodgeNo();
+});
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  dodgeNo();
+}, { passive: false });
+
+/* ================= MODAL "NUESTRO PLAN" (función de cine → comida → postre) ================= */
+const dateModalOverlay = document.getElementById("dateModalOverlay");
+const yesBtn = document.getElementById("yesBtn");
+const dateSentMsg = document.getElementById("dateSentMsg");
+
+const stepHora = document.getElementById("stepHora");
+const stepComida = document.getElementById("stepComida");
+const stepPostre = document.getElementById("stepPostre");
+const timeGrid = document.getElementById("timeGrid");
+const foodGrid = document.getElementById("foodGrid");
+const dessertGrid = document.getElementById("dessertGrid");
+const nextFromHora = document.getElementById("nextFromHora");
+const nextFromComida = document.getElementById("nextFromComida");
+const sendPlanBtn = document.getElementById("sendPlanBtn");
+
+/* Funciones de cine (de la cartelera que me pasaste) */
+const showtimes = [
+  { time: "10:00 A.M.", sala: "SALA 4", meta: "2D · Doblada" },
+  { time: "12:00 P.M.", sala: "SALA 1", meta: "2D · Subtitulada" },
+  { time: "12:30 P.M.", sala: "SALA 3", meta: "3D · Doblada" },
+  { time: "1:00 P.M.",  sala: "SALA 4", meta: "2D · Doblada" },
+  { time: "3:00 P.M.",  sala: "SALA 1", meta: "2D · Subtitulada" },
+  { time: "3:30 P.M.",  sala: "SALA 3", meta: "3D · Doblada" },
+  { time: "4:00 P.M.",  sala: "SALA 4", meta: "2D · Doblada" },
+  { time: "6:00 P.M.",  sala: "SALA 1", meta: "2D · Subtitulada" },
+  { time: "6:30 P.M.",  sala: "SALA 3", meta: "3D · Doblada" },
+  { time: "7:00 P.M.",  sala: "SALA 4", meta: "2D · Doblada" },
+  { time: "9:00 P.M.",  sala: "SALA 1", meta: "2D · Subtitulada" },
+  { time: "9:30 P.M.",  sala: "SALA 3", meta: "3D · Doblada" },
+  { time: "10:00 P.M.", sala: "SALA 4", meta: "2D · Doblada" },
+];
+
+const foodOptions = [
+  { icon: "🍣", label: "Sushi" },
+  { icon: "🍕", label: "Pizza" },
+  { icon: "🍔", label: "Hamburguesa" },
+  { icon: "🌮", label: "Tacos" },
+  { icon: "🍜", label: "Ramen" },
+  { icon: "🥗", label: "Ensalada" },
+  { icon: "🍝", label: "Pasta" },
+  { icon: "🍿", label: "Palomitas" },
+];
+
+const dessertOptions = [
+  { icon: "🍦", label: "Helado" },
+  { icon: "🍰", label: "Torta" },
+  { icon: "🍩", label: "Dona" },
+  { icon: "🍫", label: "Chocolate" },
+  { icon: "🧁", label: "Cupcake" },
+  { icon: "🍪", label: "Galletas" },
+];
+
+let selectedTime = null;       // solo una función
+const selectedFoods = new Set();   // varias comidas
+const selectedDesserts = new Set(); // varios postres
+
+function buildTimeGrid() {
+  timeGrid.innerHTML = "";
+  showtimes.forEach((s, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "time-chip";
+    btn.innerHTML = `<span class="t-time">${s.time}</span><span class="t-meta">${s.sala} · ${s.meta}</span>`;
+    btn.addEventListener("click", () => {
+      selectedTime = s;
+      [...timeGrid.children].forEach((c) => c.classList.remove("selected"));
+      btn.classList.add("selected");
+      nextFromHora.disabled = false;
+    });
+    timeGrid.appendChild(btn);
+  });
+}
+
+function buildEmojiGrid(container, options, selectedSet, nextBtn) {
+  container.innerHTML = "";
+  options.forEach((opt) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "emoji-chip";
+    btn.innerHTML = `<span class="e-icon">${opt.icon}</span><span>${opt.label}</span>`;
+    btn.addEventListener("click", () => {
+      if (selectedSet.has(opt.label)) {
+        selectedSet.delete(opt.label);
+        btn.classList.remove("selected");
+      } else {
+        selectedSet.add(opt.label);
+        btn.classList.add("selected");
+      }
+      nextBtn.disabled = selectedSet.size === 0;
+    });
+    container.appendChild(btn);
+  });
+}
+
+buildTimeGrid();
+buildEmojiGrid(foodGrid, foodOptions, selectedFoods, nextFromComida);
+buildEmojiGrid(dessertGrid, dessertOptions, selectedDesserts, sendPlanBtn);
+
+nextFromHora.addEventListener("click", () => {
+  stepHora.hidden = true;
+  stepComida.hidden = false;
+});
+
+nextFromComida.addEventListener("click", () => {
+  stepComida.hidden = true;
+  stepPostre.hidden = false;
+});
+
+yesBtn.addEventListener("click", () => {
+  dateModalOverlay.classList.add("open");
+});
+document.getElementById("closeDateModal").addEventListener("click", () => {
+  dateModalOverlay.classList.remove("open");
+});
+dateModalOverlay.addEventListener("click", (e) => {
+  if (e.target === dateModalOverlay) dateModalOverlay.classList.remove("open");
+});
+
+sendPlanBtn.addEventListener("click", async () => {
+  sendPlanBtn.textContent = "Enviando...";
+  sendPlanBtn.disabled = true;
+
+  const comidas = [...selectedFoods].join(", ");
+  const postres = [...selectedDesserts].join(", ");
+  const funcion = selectedTime
+    ? `${selectedTime.time} — ${selectedTime.sala} (${selectedTime.meta})`
+    : "sin elegir";
+
+  try {
+    await emailjs.send(
+      EMAILJS_CONFIG.serviceId,
+      EMAILJS_CONFIG.templateId,
+      {
+        message: `Lugar: Cine Colombia, Centro Chía\nFecha: Domingo 2\nFunción: ${funcion}\nComida elegida: ${comidas}\nPostre elegido: ${postres}`,
+        to_email: EMAILJS_CONFIG.toEmail,
+        from_label: "Plan confirmado: cine, comida y postre"
+      },
+      EMAILJS_CONFIG.publicKey
+    );
+  } catch (err) {
+    console.log("EmailJS error:", err);
+  }
+
+  stepPostre.hidden = true;
+  dateSentMsg.style.display = "block";
+});
+
+/* ================= MARIPOSAS Y CARTA ANTIGUA ================= */
+const letterMessages = [
+  {
+    text: `Espero que nunca pienses que no te quise, porque me muero por ser el hombre al que ames toda tu vida.`
+  },
+  {
+    text: `Ojalá pudiera enviarte un abrazo que te hiciera sentir todo lo mucho que extraño tenerte conmigo.`
+  },
+  {
+    text: `Aunque me borraran la memoria por completo, reconocería esos ojos tan hermosos en cualquier rincón del mundo.`
+  },
+  {
+    text: `Ojalá pase algo bonito, algo serio, algo mutuo, algo sano, y que de verdad valga la pena…<br><br><em>pero solo contigo.</em>`
+  }
+];
+
+const letterModalOverlay = document.getElementById("letterModalOverlay");
+const letterHeading = document.getElementById("letterHeading");
+const letterText = document.getElementById("letterText");
+const letterSignoff = document.getElementById("letterSignoff");
+
+document.querySelectorAll(".butterfly-carrier").forEach((el) => {
+  el.addEventListener("click", () => {
+    const idx = Number(el.dataset.msg) || 0;
+    const msg = letterMessages[idx] || letterMessages[0];
+    letterText.innerHTML = msg.text;
+    letterModalOverlay.classList.add("open");
+  });
+});
+
+document.getElementById("closeLetterModal").addEventListener("click", () => {
+  letterModalOverlay.classList.remove("open");
+});
+letterModalOverlay.addEventListener("click", (e) => {
+  if (e.target === letterModalOverlay) letterModalOverlay.classList.remove("open");
+});
+
+const progress = document.getElementById("progress");
+const controlIcon = document.getElementById("controlIcon");
+const playPauseButton = document.querySelector(".play-pause-btn");
+const forwardButton = document.querySelector(".controls button.forward");
+const backwardButton = document.querySelector(".controls button.backward");
+const rotatingImage = document.getElementById("rotatingImage");
+rotatingImage.addEventListener("load", () => { if (typeof placeNoNextToYes === "function") placeNoNextToYes(); });
+const songName = document.querySelector(".music-player h2");
+const artistName = document.querySelector(".music-player p");
+const listenNowButtons = document.querySelectorAll(".listen-now-btn");
+
+let rotating = false, currentRotation = 0, rotationInterval;
+let ytPlayer = null;
+let ytReady = false;
+let pendingSongIndex = 0;
+let currentSongIndex = 0;
+let syncingFromPlayer = false;
+
+/* Tus 4 canciones */
+const songs = [
+  { title: "Cuando Me Acerco A Ti", artist: "Danny Ocean",     youtubeId: "5gNbRRlSYoA" },
+  { title: "Amapolas",              artist: "Leo Rizzi",       youtubeId: "SmF4wY7U7QE" },
+  { title: "1960",                  artist: "Humbe",           youtubeId: "FaQSy-GbqbE" },
+  { title: "Te Regalo",             artist: "Rels B, J Abecia", youtubeId: "YNqug5jirKc" },
+];
+
+function coverFor(id) {
+  return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+}
+
+function fmtIcon(playing) {
+  controlIcon.classList.toggle("fa-pause", playing);
+  controlIcon.classList.toggle("fa-play", !playing);
+}
+
+function startRotation() {
+  if (!rotating) {
+    rotating = true;
+    rotationInterval = setInterval(rotateImage, 50);
+  }
+}
+function pauseRotation() {
+  clearInterval(rotationInterval);
+  rotating = false;
+}
+function rotateImage() {
+  currentRotation += 1;
+  rotatingImage.style.transform = `rotate(${currentRotation}deg)`;
+}
+
+function setActiveListenButton(index) {
+  listenNowButtons.forEach((btn) => {
+    btn.classList.toggle("is-playing", Number(btn.dataset.songIndex) === index);
+  });
+}
+
+function updateSongInfo(index) {
+  const s = songs[index];
+  songName.textContent = s.title;
+  artistName.textContent = s.artist;
+  rotatingImage.src = coverFor(s.youtubeId);
+  setActiveListenButton(index);
+}
+
+function loadSong(index, autoplay) {
+  currentSongIndex = index;
+  updateSongInfo(index);
+  progress.value = 0;
+  progress.style.setProperty("--pct", "0%");
+
+  if (!ytReady) {
+    pendingSongIndex = index;
+    return;
+  }
+  ytPlayer.loadVideoById(songs[index].youtubeId);
+  if (autoplay) {
+    ytPlayer.playVideo();
+    try { ytPlayer.unMute(); ytPlayer.setVolume(100); } catch (e) {}
+  } else {
+    setTimeout(() => ytPlayer.pauseVideo(), 300);
+  }
+
+  syncingFromPlayer = true;
+  try {
+    swiper.slideToLoop(index, 600, true);
+  } catch (err) {
+    console.error("Error moviendo el slider (slideToLoop):", err);
+  }
+  setTimeout(() => { syncingFromPlayer = false; }, 700);
+
+  const waitDuration = setInterval(() => {
+    const d = ytPlayer.getDuration();
+    if (d > 0) {
+      progress.max = d;
+      clearInterval(waitDuration);
+    }
+  }, 250);
+}
+
+function play() {
+  if (!ytReady) { console.warn("play(): el player todavía no está listo (ytReady=false)"); return; }
+  try {
+    ytPlayer.playVideo();
+    ytPlayer.unMute();
+    ytPlayer.setVolume(100);
+  } catch (err) {
+    console.error("Error en play():", err);
+  }
+}
+function pause() {
+  if (!ytReady) return;
+  try { ytPlayer.pauseVideo(); } catch (err) { console.error("Error en pause():", err); }
+}
+function playPause() {
+  if (!ytReady) { console.warn("playPause(): el player todavía no está listo (ytReady=false)"); return; }
+  let state;
+  try {
+    state = ytPlayer.getPlayerState();
+  } catch (err) {
+    console.error("Error leyendo el estado del player:", err);
+    return;
+  }
+  if (state === YT.PlayerState.PLAYING) {
+    pause();
+  } else {
+    play();
+  }
+}
+
+function next() {
+  loadSong((currentSongIndex + 1) % songs.length, true);
+}
+function prev() {
+  loadSong((currentSongIndex - 1 + songs.length) % songs.length, true);
+}
+
+playPauseButton.addEventListener("click", playPause);
+forwardButton.addEventListener("click", next);
+backwardButton.addEventListener("click", prev);
+
+progress.addEventListener("input", () => {
+  if (ytReady) ytPlayer.seekTo(Number(progress.value), true);
+});
+
+listenNowButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    loadSong(Number(btn.dataset.songIndex), true);
+  });
+});
+
+swiper.on("slideChangeTransitionEnd", () => {
+  try {
+    if (syncingFromPlayer) return;
+    const idx = swiper.realIndex;
+    if (typeof idx === "number" && idx !== currentSongIndex) {
+      loadSong(idx, true);
+    }
+  } catch (err) {
+    console.error("Error sincronizando slide -> canción:", err);
+  }
+});
+
+function onYouTubeIframeAPIReady() {
+  console.log("YouTube API lista, creando player...");
+  ytPlayer = new YT.Player("yt-player", {
+    height: "200",
+    width: "300",
+    videoId: songs[pendingSongIndex].youtubeId,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      disablekb: 1,
+      modestbranding: 1,
+      playsinline: 1,
+      rel: 0,
+      origin: window.location.origin
+    },
+    events: {
+      onReady: () => {
+        console.log("Player de YouTube listo (onReady)");
+        ytReady = true;
+        loadSong(pendingSongIndex, false);
+      },
+      onStateChange: (e) => {
+        if (e.data === YT.PlayerState.PLAYING) {
+          fmtIcon(true);
+          startRotation();
+        } else if (e.data === YT.PlayerState.PAUSED) {
+          fmtIcon(false);
+          pauseRotation();
+        } else if (e.data === YT.PlayerState.ENDED) {
+          next();
+        }
+      },
+      onError: (e) => {
+        console.error("Error de YouTube Player, código:", e.data);
+        songName.textContent = "No se pudo reproducir";
+        artistName.textContent = "Código de error: " + e.data;
+      },
+    },
+  });
+}
+
+setTimeout(() => {
+  if (!ytReady) {
+    console.warn("La API de YouTube no respondió en 5s. ¿Se cargó el script https://www.youtube.com/iframe_api? Revisá la pestaña Network.");
+  }
+}, 5000);
+
+setInterval(() => {
+  if (ytReady && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+    const t = ytPlayer.getCurrentTime();
+    progress.value = t;
+  }
+}, 400);
+</script>
+</body>
+</html>
